@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MathCanvas • Laboratório</title>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg width="36" height="36" viewBox="0 0 36 36">
+          <g
+            fill="none"
+            stroke="#5146ec"
+            stroke-width="3"
+            stroke-linecap="round"
+          >
+            <path id="wave" d="M3 15Q10 0 18 10T33 5" />
+            <use href="#wave" y="7" />
+            <use href="#wave" y="14" />
+          </g></svg
+        >MathCanvas</strong
+      >
+      <nav>
+        <button id="lab"><i data-lucide="box"></i>Laboratório</button
+        ><button id="examples">
+          <i data-lucide="layout-grid"></i>Exemplos
+        </button>
+      </nav>
+      <button id="export"><i data-lucide="download"></i>Exportar PNG</button>
+    </header>
+    <main>
+      <aside>
+        <section>
+          <h3>
+            <i data-lucide="square-function"></i>Expressão<select
+              id="mode"
+              aria-label="Modo"
+            >
+              <option>Superfície</option>
+              <option>Revolução</option>
+              <option>Série</option>
+              <option>Limite</option>
+            </select>
+          </h3>
+          <div class="input">
+            <em id="prefix"></em
+            ><input id="expr" aria-label="Expressão" spellcheck="false" />
+          </div>
+          <small id="error" role="alert"></small>
+          <div id="keys"></div>
+          <div id="params"></div>
+        </section>
+        <section id="tutor">
+          <h3>
+            <i data-lucide="sparkles"></i>Tutor socrático<button
+              id="restart"
+              title="Recomeçar"
+            >
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </h3>
+          <div id="steps"></div>
+          <div id="question"></div>
+          <form>
+            <input
+              id="answer"
+              aria-label="Seu passo"
+              placeholder="Digite seu próximo passo…"
+              autocomplete="off"
+            /><button title="Verificar">
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+          <p id="feedback" aria-live="polite"></p>
+          <button id="hint"><i data-lucide="lightbulb"></i>Ver dica</button>
+        </section>
+      </aside>
+      <article>
+        <div id="view"></div>
+        <div class="tag"><b></b><span id="label"></span></div>
+        <div id="tools">
+          <button id="reset" title="Restaurar câmera">
+            <i data-lucide="house"></i></button
+          ><button id="plus" title="Aproximar">
+            <i data-lucide="plus"></i></button
+          ><button id="minus" title="Afastar">
+            <i data-lucide="minus"></i></button
+          ><button id="spin" title="Girar">
+            <i data-lucide="rotate-3d"></i></button
+          ><button id="full" title="Expandir">
+            <i data-lucide="maximize"></i>
+          </button>
+        </div>
+        <output id="coords"></output>
+        <div id="slice">
+          <button id="cut" aria-pressed="false">
+            <i data-lucide="layers"></i>Fatiar</button
+          ><input
+            aria-label="Posição do corte"
+            id="range"
+            type="range"
+            min="-4"
+            max="4"
+            step=".05"
+            value="0"
+          /><span id="value">x = 0.00</span>
+        </div>
+        <footer>Arraste para girar · Role para ampliar</footer>
+      </article>
+    </main>
+    <dialog>
+      <h3>Exemplos<button id="close">✕</button></h3>
+      <div id="list"></div>
+    </dialog>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>
